@@ -1,0 +1,81 @@
+Loan Eligibility Prediction — Run Log
+Started : 2026-05-30  22:48:03
+======================================================================
+
+
+======================================================================
+  1/6  PREPROCESSING
+======================================================================
+[1/6] Preprocessing...
+
+======================================================================
+  2/6  FEATURE ENGINEERING
+======================================================================
+[2/6] Engineering features...
+
+=== Feature F-Scores ===
+                    Feature     F-Score       P-Value
+0            Credit_History  252.652090  7.019682e-48
+1   Property_Area_Semiurban   11.626448  6.929730e-04
+2           Married_encoded    5.164552  2.339836e-02
+3         Education_encoded    4.547685  3.336068e-02
+4      Loan_to_Income_Ratio    3.155885  7.615039e-02
+5                Risk_Score    3.006147  8.345286e-02
+6         CoapplicantIncome    2.151457  1.429483e-01
+7       EMI_to_Income_Ratio    1.617746  2.038895e-01
+8       Property_Area_Urban    1.166722  2.805012e-01
+9                LoanAmount    0.675896  4.113237e-01
+10             Total_Income    0.599037  4.392445e-01
+11         Loan_Amount_Term    0.311334  5.770668e-01
+12     Income_per_Dependent    0.292549  5.887885e-01
+13           Gender_encoded    0.198059  6.564498e-01
+14                      EMI    0.084604  7.712506e-01
+15               Dependents    0.062665  8.024165e-01
+16          ApplicantIncome    0.013574  9.072878e-01
+17    Self_Employed_encoded    0.008380  9.270900e-01
+
+======================================================================
+  3/6  BASELINE MODELS
+======================================================================
+[3/6] Training baseline models...
+
+======================================================================
+  4/6  TEST-SET EVALUATION
+======================================================================
+[4/6] Evaluating champion models on test set...
+
+=== Final Test Set Comparison ===
+              accuracy  precision    recall        f1   roc_auc
+LR_WithNorm   0.849462   0.828947  0.984375  0.900000  0.801724
+KNN_WithNorm  0.849462   0.837838  0.968750  0.898551  0.819774
+ANN_WithNorm  0.838710   0.826667  0.968750  0.892086  0.814655
+
+======================================================================
+  5/6  IMBALANCE HANDLING
+======================================================================
+[5/6] Running imbalance handling experiments...
+                        Model  Accuracy  Precision_1  Recall_1   F1_1  ROC_AUC  Recall_0
+LR — Baseline (No Resampling)    0.8602       0.8400    0.9844 0.9065   0.8696    0.5862
+ LR — class_weight='balanced'    0.8280       0.8750    0.8750 0.8750   0.8691    0.7241
+                   LR — SMOTE    0.8495       0.8906    0.8906 0.8906   0.8637    0.7586
+              LR — SMOTETomek    0.8602       0.8923    0.9062 0.8992   0.8653    0.7586
+                  KNN — SMOTE    0.7312       0.8305    0.7656 0.7967   0.7624    0.6552
+             ANN — SMOTETomek    0.7419       0.8125    0.8125 0.8125   0.7042    0.5862
+
+======================================================================
+  6/6  THRESHOLD TUNING
+======================================================================
+[6/6] Running threshold tuning experiments...
+     Features  Strategy  Threshold  Recall_0 (Default=0.5)  Recall_0 (Optimized)  Accuracy  ROC_AUC
+Full Features f1_class0       0.19                   0.621                 0.621     0.871    0.859
+Full Features  balanced       0.66                   0.621                 0.724     0.817    0.859
+Manual Select f1_class0       0.67                   0.586                 0.724     0.849    0.870
+Manual Select  balanced       0.67                   0.586                 0.724     0.849    0.870
+  SelectKBest f1_class0       0.47                   0.621                 0.621     0.871    0.829
+  SelectKBest  balanced       0.70                   0.621                 0.724     0.839    0.829
+
+Model saved  -> models/loan_model.pkl
+Scaler saved -> models/loan_scaler.pkl
+
+======================================================================
+Finished : 2026-05-30  22:50:40

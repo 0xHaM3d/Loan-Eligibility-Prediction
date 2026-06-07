@@ -11,8 +11,6 @@ A machine learning classification project to automate loan approval decisions fo
 - [Background](#background)
 - [Dataset](#dataset)
 - [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Usage](#usage)
 - [Methodology](#methodology)
 - [Results](#results)
 - [Key Findings](#key-findings)
